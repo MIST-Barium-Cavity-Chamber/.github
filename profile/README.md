@@ -45,14 +45,14 @@ the last octet.
 
 ## Control computers
 
-| # | Machine | Address | Role | Software |
-|---|---|---|---|---|
-| 1 | **Main Desktop** | — | Operator console. Runs the local web controller that combines the cryostat, ablation and ARTIQ views. | Web controller *(not yet on GitHub)* |
-| 2 | **ARTIQ Control Desktop** | `10.236.88.158` | Runs the ARTIQ master, the experiment repository and the ARTIQ web dashboard backend. | [Artiq-Web-Dashboard](https://github.com/MIST-Barium-Cavity-Chamber/Artiq-Web-Dashboard), [barium-microcavity-artiq](https://gitlab.com/duke-artiq/system-code/barium-microcavity/barium-microcavity-artiq) *(GitLab)* |
-| 3 | **Cryo Control Raspberry Pi** | `10.236.88.159` | Cryostat control and monitoring: Lakeshore 336 temperatures and heaters, vacuum pressure, compressor and cold head, safety interlocks, CSV logging. | [cryo-control-RPi](https://github.com/GyeonghunKim/cryo-control-RPi) |
-| 4 | **Source Control Raspberry Pi** | `10.236.88.157` | Controls the light and RF sources through a web UI and REST API on port 5000 (with a Python client). Lasers: the Ba-138 493 nm and 493/650 nm reference Topticas (current, temperature, piezo, scan), the Ba-138 650 nm AOSense laser, and the Ba-138 403 nm diode (LDC501 current). RF and signal sources: an SRS SG382, a LabBrick LMS-602D and a Rigol DG4102. Slots for 553, 614, 1762 and 2052 nm lasers are placeholders. | [ba-cavity-source-control](https://github.com/GyeonghunKim/ba-cavity-source-control) |
-| 5 | **Ablation Control Raspberry Pi** | `10.236.88.192` | Ablation loading: Falcon 157 laser control, plus live views of the ion/trap camera and the target-alignment camera. | [Ablation-control](https://github.com/MIST-Barium-Cavity-Chamber/Ablation-control) |
-| 6 | **Wavemeter Control Desktop** | `10.236.88.139` | Wavemeter readout for the lasers. | — |
+| # | Machine | Address | Account | Role | Software |
+|---|---|---|---|---|---|
+| 1 | **Main Desktop** | — | — | Operator console. Runs the local web controller that combines the cryostat, ablation and ARTIQ views, and the SSH connection test page. | Web controller *(not yet on GitHub)*, [infrastructure-manager](https://github.com/MIST-Barium-Cavity-Chamber/infrastructure-manager) |
+| 2 | **ARTIQ Control Desktop** | `10.236.88.158` | `gyeonghun-artiq` | Runs the ARTIQ master, the experiment repository and the ARTIQ web dashboard backend. | [Artiq-Web-Dashboard](https://github.com/MIST-Barium-Cavity-Chamber/Artiq-Web-Dashboard), [barium-microcavity-artiq](https://gitlab.com/duke-artiq/system-code/barium-microcavity/barium-microcavity-artiq) *(GitLab)* |
+| 3 | **Cryo Control Raspberry Pi** | `10.236.88.159` | `gyeonghun` | Cryostat control and monitoring: Lakeshore 336 temperatures and heaters, vacuum pressure, compressor and cold head, safety interlocks, CSV logging. | [cryo-control-RPi](https://github.com/GyeonghunKim/cryo-control-RPi) |
+| 4 | **Source Control Raspberry Pi** | `10.236.88.157` | `gyeonghun` | Controls the light and RF sources through a web UI and REST API on port 5000 (with a Python client). Lasers: the Ba-138 493 nm and 493/650 nm reference Topticas (current, temperature, piezo, scan), the Ba-138 650 nm AOSense laser, and the Ba-138 403 nm diode (LDC501 current). RF and signal sources: an SRS SG382, a LabBrick LMS-602D and a Rigol DG4102. Slots for 553, 614, 1762 and 2052 nm lasers are placeholders. | [ba-cavity-source-control](https://github.com/GyeonghunKim/ba-cavity-source-control) |
+| 5 | **Ablation Control Raspberry Pi** | `10.236.88.192` | `gyeonghun` | Ablation loading: Falcon 157 laser control, plus live views of the ion/trap camera and the target-alignment camera. | [Ablation-control](https://github.com/MIST-Barium-Cavity-Chamber/Ablation-control) |
+| 6 | **Wavemeter Control Desktop** | `10.236.88.139` | `rayqu` | HighFinesse wavemeter readout. Runs a wavemeter API (`:8010`) and a wavemeter dashboard (`:5000`), plus an ion-loading camera UI (`:8000`). Shared with other lab members. | [wavemeter-dashboard-hj](https://github.com/honggij/wavemeter-dashboard-hj), [hj-ion-loading-webui](https://github.com/honggij/hj-ion-loading-webui) |
 
 ## Independent subsystems
 
