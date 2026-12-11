@@ -96,16 +96,16 @@ work.
 
 ### 2. ARTIQ Control Desktop — `10.236.88.158`
 
-Runs the experiment sequencer and its web dashboard.
+Runs the experiment sequencer and its API server (no web page; the Web Controller is the UI).
 
 | | |
 |---|---|
 | **Account / alias** | `gyeonghun-artiq` · `ssh artiq-control` |
 | **OS** | Ubuntu 22.04, x86_64 |
-| **Services** | `artiq-master`, `artiq-web-backend`, `artiq-web-frontend` (systemd **user** services; check with `systemctl --user status`) |
-| **Ports on the LAN** | `8001` dashboard backend, `5173` dashboard frontend |
+| **Services** | `artiq-master`, `artiq-web-backend` (systemd **user** services; check with `systemctl --user status`) |
+| **Ports on the LAN** | `8001` ARTIQ API |
 | **Loopback only** | ARTIQ master ports `1066`, `1067`, `3250`, `3251` |
-| **Environment** | Nix flake dev shell (`nix develop`); don't run the dashboard from a conda environment |
+| **Environment** | Nix flake dev shell (`nix develop`); don't run the API from a conda environment |
 | **Repositories** | [Artiq-Web-Dashboard](https://github.com/MIST-Barium-Cavity-Chamber/Artiq-Web-Dashboard), [barium-microcavity-artiq](https://gitlab.com/duke-artiq/system-code/barium-microcavity/barium-microcavity-artiq) *(GitLab)* |
 
 The dashboard covers the experiment library and pinned experiment versions,
