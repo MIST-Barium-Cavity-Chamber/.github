@@ -45,7 +45,7 @@ flowchart LR
 
     main -- "ARTIQ API :8001" --> artiq
     main -- "cryo API :8000" --> cryo
-    main -- "ablation service" --> ablation
+    main -- "ablation API :8157 (key)" --> ablation
     ablation --> cam
     source --> t493
     source --> tref
@@ -160,7 +160,7 @@ Loads ions by laser ablation and shows the cameras used for it.
 | **Account / alias** | `gyeonghun` · `ssh ablation-control` |
 | **OS** | Debian 13, arm64 |
 | **How it runs** | User service `ablation-loading.service` |
-| **Ports** | `8157` web UI and API, **loopback only** |
+| **Ports on the LAN** | `8157` web UI and API. LAN requests need the shared API key (`X-Ablation-Key` header); without it the Pi answers 403. |
 | **Repository** | [Ablation-control](https://github.com/MIST-Barium-Cavity-Chamber/Ablation-control) |
 
 Controls the Falcon 157 ablation laser (connection, pulse mode, time limits,
@@ -171,7 +171,11 @@ Q-switch, current) and streams two cameras:
 - **Target alignment:** Thorlabs DCx C1285R12M, 1280 × 1024 monochrome.
 
 Neither the laser nor the cameras start automatically when the service starts.
-To open the UI from another machine, tunnel the port:
+
+The Main Desktop web controller reaches this API over the LAN with the shared
+key. It reads the key from `~/.config/ablation-loading/api-key`, which is kept
+out of git and out of synced folders. To open the Pi's own UI from another
+machine without the key, tunnel its loopback port:
 `ssh -N -L 127.0.0.1:8157:127.0.0.1:8157 ablation-control`, then browse to
 `http://127.0.0.1:8157/`.
 
@@ -261,8 +265,9 @@ managed from the Main Desktop without a monitor or keyboard attached.
 4. Run the **Infrastructure Manager** page to check that every machine accepts
    your key and its services answer.
 
-Services that listen on loopback only, like the ablation UI and the ARTIQ master
-ports, are reached through SSH tunnels (`ssh -L`).
+Services that listen on loopback only, like the ARTIQ master ports, are reached
+through SSH tunnels (`ssh -L`). The same works for the ablation UI when you
+don't have its API key.
 
 ## Repositories
 
