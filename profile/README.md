@@ -118,7 +118,9 @@ work.
   Windows login.
   Repository: [BariumCavityWebController](https://github.com/MIST-Barium-Cavity-Chamber/BariumCavityWebController).
 - **Infrastructure Manager** (local, port `8790`, loopback only): a page that
-  checks SSH login and service ports on every lab machine.
+  checks SSH login and service ports on every lab machine, and lists what each
+  machine runs and which devices it drives (listed only; the page never
+  contacts instruments).
   Repository: [infrastructure-manager](https://github.com/MIST-Barium-Cavity-Chamber/infrastructure-manager).
 
 ### 2. ARTIQ Control Desktop — `10.236.88.158`
@@ -250,7 +252,11 @@ is shared with another group.**
 
 The API reads every channel once per second and keeps a 14-day measurement log
 and a drift log. Channels 3 (553 nm), 6 (650 nm) and 7 (493 nm) are ours and
-writable; the other group's channels are read-only. It replaced the earlier
+writable; the other group's channels are read-only. Channel 9 is the 1762 nm
+light on a separate Bristol 671A-IR wavemeter (USB network link, `10.199.199.1`). It
+accepts one connection, which the other group's dashboard holds, so the API
+reads channel 9 through that dashboard. The 493 nm wavemeter lock steers the
+piezo of DLC pro `10.236.88.113` laser 2. The API replaced the earlier
 `wavemeter-api` service on 2026-12-14.
 
 ## Lasers
@@ -263,11 +269,11 @@ Lasers and current drivers, controlled from the Source Control Pi unless noted.
 | 413 nm | 413 nm | Toptica DLC pro, laser 1 | `10.236.88.113` | — | current, temperature, piezo, scan |
 | 493 nm | 493 nm reference | Toptica DLC pro, laser 2 | `10.236.88.135` | — | current, temperature, piezo, scan |
 | 650 nm | 650 nm reference | Toptica DLC pro, laser 1 | `10.236.88.135` | ch 6 | current, temperature, piezo, scan |
-| 650 nm | Ba-138 650 nm | AOSense | USB serial | — | current, temperature, piezo |
+| 650 nm | Ba-138 650 nm | AOSense | USB serial (adapter not plugged into the Pi on 2026-12-17) | — | current, temperature, piezo |
 | 403 nm | Ba-138 403 nm | SRS LDC501 driver | USB serial | — | current |
 | 553 nm | Optromix 553 nm | Optromix DSY-553 fiber laser + Arroyo 6305 TEC | Optromix Pi `10.236.88.193` | ch 3 | power, TEC setpoint, lock |
 | 614 nm | 614 nm reference | *placeholder* | — | — | — |
-| 1762 nm | 1762 nm reference | *placeholder* | — | — | — |
+| 1762 nm | 1762 nm reference | *placeholder* | — | ch 9 (Bristol 671A-IR) | — |
 | 2052 nm | Ba-138 2052 nm | *placeholder* | — | — | — |
 
 Placeholder rows are slots in the source-control configuration that aren't
